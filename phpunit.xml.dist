@@ -17,6 +17,9 @@
     <php>
         <ini name="date.timezone" value="UTC" />
         <ini name="memory_limit" value="2048M" />
+        <!-- ServerRequest::fromGlobals() builds a URI from $_SERVER: without a host the
+             authority reduces to ":<port>", which PSR-7 implementations reject. -->
+        <server name="HTTP_HOST" value="localhost" />
     </php>
     <source ignoreIndirectDeprecations="true" restrictNotices="true" restrictWarnings="true">
         <include>
